@@ -1,0 +1,40 @@
+name: Build and test
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install build SDK only
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Verify SDK, example and local publication
+        run: bash gradlew :action-recognition:compileCommonMainKotlinMetadata :action-recognition:compileKotlinIosArm64 :action-recognition:compileKotlinIosSimulatorArm64 :action-recognition:compileTestKotlinIosArm64 :action-recognition:compileTestKotlinIosSimulatorArm64 :action-recognition:jvmTest :action-recognition:jsNodeTest :action-recognition:assembleAndroidMain :sample:run :action-recognition:publishAllPublicationsToLocalDistributionRepository --console=plain
+      - name: Verify scope, schema and published consumers
+        run: |
+          python3 tools/check_project.py
+          python3 tools/create_consumer_check.py
+          bash gradlew -p build/consumer-check :jvm-consumer:run :android-consumer:assemble :kmp-consumer:compileCommonMainKotlinMetadata :kmp-consumer:compileKotlinIosArm64 :kmp-consumer:compileKotlinIosSimulatorArm64 :kmp-consumer:compileTestKotlinIosArm64 :kmp-consumer:compileTestKotlinIosSimulatorArm64 :kmp-consumer:jvmTest :kmp-consumer:jsNodeTest :kmp-consumer:assembleAndroidMain --console=plain
+  apple-framework:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install build SDK only
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Build Apple frameworks without starting simulators
+        run: bash gradlew :action-recognition:assembleActionRecognitionReleaseXCFramework --console=plain

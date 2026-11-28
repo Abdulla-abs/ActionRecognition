@@ -1,0 +1,23 @@
+WPSky Action Recognition SDK
+
+The action-file compiler, feature evaluator, state machine and arbitration logic
+were extracted from the WPSky phone application's dynamic action runtime.
+The source revision and file hashes are recorded in docs/migration-provenance.json.
+Version 0.2.0 also includes the original four geometric action state machines,
+their measurement arithmetic and regression fixtures, selected by versioned preset
+action files. These algorithms do not perform pose estimation or person tracking.
+The extraction excludes application UI, camera capture, pose estimation, person
+tracking, network transport, accounts, credentials and model assets.
+
+Runtime dependencies:
+org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0
+org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0
+Copyright JetBrains s.r.o. and Kotlin Programming Language contributors.
+Apache License 2.0 — https://github.com/Kotlin/kotlinx.serialization
+
+Build tooling:
+Gradle wrapper (Gradle project, Apache License 2.0), Kotlin Gradle plugin
+(JetBrains / Kotlin contributors, Apache License 2.0), Android Gradle plugin
+(Android Open Source Project, Apache License 2.0).
+
+No third-party inference models or model runtimes are distributed by this project.

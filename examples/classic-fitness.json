@@ -1,0 +1,27 @@
+{
+  "format": "action-recognition.presets",
+  "schemaVersion": 1,
+  "runtimeAbi": 1,
+  "algorithmVersion": 1,
+  "sceneId": "default",
+  "actions": [
+    {
+      "action": "Squat",
+      "outputId": "Squat"
+    },
+    {
+      "action": "Jump",
+      "outputId": "Jump"
+    },
+    {
+      "action": "JumpingJack",
+      "outputId": "JumpingJack"
+    },
+    {
+      "action": "Wave",
+      "outputId": "Wave"
+    }
+  ],
+  "featureMinConfidence": 0.3,
+  "allowMissingConfidence": false
+}

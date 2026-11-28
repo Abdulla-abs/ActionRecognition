@@ -1,0 +1,849 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "feature": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,63}$"
+            },
+            "op": {
+              "enum": [
+                "gt",
+                "gte",
+                "lt",
+                "lte"
+              ]
+            },
+            "value": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "feature",
+            "op",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "feature": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,63}$"
+            },
+            "op": {
+              "const": "between"
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "feature",
+            "op",
+            "min",
+            "max"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "all": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/condition"
+              },
+              "maxItems": 16,
+              "minItems": 1
+            }
+          },
+          "required": [
+            "all"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "any": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/condition"
+              },
+              "maxItems": 16,
+              "minItems": 1
+            }
+          },
+          "required": [
+            "any"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/condition"
+            }
+          },
+          "required": [
+            "not"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "wpsky.dynamic-actions"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "runtimeAbi": {
+      "const": 1
+    },
+    "featureAbi": {
+      "const": 1
+    },
+    "requiredCapabilities": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "pose-2d-v1",
+          "fsm-v1",
+          "axis1d-v1"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "op": {
+                "const": "joint"
+              },
+              "joint": {
+                "enum": [
+                  "Nose",
+                  "LeftShoulder",
+                  "RightShoulder",
+                  "LeftElbow",
+                  "RightElbow",
+                  "LeftWrist",
+                  "RightWrist",
+                  "LeftHip",
+                  "RightHip",
+                  "LeftKnee",
+                  "RightKnee",
+                  "LeftAnkle",
+                  "RightAnkle"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "op",
+              "joint"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "op": {
+                "const": "midpoint"
+              },
+              "a": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "b": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              }
+            },
+            "required": [
+              "id",
+              "op",
+              "a",
+              "b"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "op": {
+                "const": "torso_scale"
+              }
+            },
+            "required": [
+              "id",
+              "op"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "op": {
+                "const": "relative_axis"
+              },
+              "point": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "origin": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "axis": {
+                "enum": [
+                  "right",
+                  "up"
+                ]
+              },
+              "scale": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              }
+            },
+            "required": [
+              "id",
+              "op",
+              "point",
+              "origin",
+              "axis",
+              "scale"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "op": {
+                "const": "distance"
+              },
+              "a": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "b": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "scale": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              }
+            },
+            "required": [
+              "id",
+              "op",
+              "a",
+              "b",
+              "scale"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "op": {
+                "const": "angle"
+              },
+              "a": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "vertex": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "b": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              }
+            },
+            "required": [
+              "id",
+              "op",
+              "a",
+              "vertex",
+              "b"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "op": {
+                "const": "velocity"
+              },
+              "input": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "windowMs": {
+                "type": "integer",
+                "minimum": 20,
+                "maximum": 2000
+              }
+            },
+            "required": [
+              "id",
+              "op",
+              "input",
+              "windowMs"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "op": {
+                "const": "displacement"
+              },
+              "input": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "windowMs": {
+                "type": "integer",
+                "minimum": 20,
+                "maximum": 2000
+              }
+            },
+            "required": [
+              "id",
+              "op",
+              "input",
+              "windowMs"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "op": {
+                "const": "add"
+              },
+              "a": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "b": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              }
+            },
+            "required": [
+              "id",
+              "op",
+              "a",
+              "b"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "op": {
+                "const": "subtract"
+              },
+              "a": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "b": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              }
+            },
+            "required": [
+              "id",
+              "op",
+              "a",
+              "b"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "op": {
+                "const": "multiply"
+              },
+              "a": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "b": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              }
+            },
+            "required": [
+              "id",
+              "op",
+              "a",
+              "b"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "op": {
+                "const": "divide"
+              },
+              "a": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "b": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              }
+            },
+            "required": [
+              "id",
+              "op",
+              "a",
+              "b"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "op": {
+                "const": "constant"
+              },
+              "value": {
+                "type": "number"
+              },
+              "unit": {
+                "enum": [
+                  "dimensionless",
+                  "image_length",
+                  "degree",
+                  "per_second",
+                  "image_length_per_second",
+                  "degree_per_second"
+                ],
+                "default": "dimensionless"
+              }
+            },
+            "required": [
+              "id",
+              "op",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "op": {
+                "const": "clamp"
+              },
+              "input": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "op",
+              "input",
+              "min",
+              "max"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "op": {
+                "const": "deadzone"
+              },
+              "input": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "threshold": {
+                "type": "number",
+                "minimum": 0,
+                "exclusiveMaximum": 1
+              }
+            },
+            "required": [
+              "id",
+              "op",
+              "input",
+              "threshold"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "op": {
+                "const": "image_axis"
+              },
+              "point": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "axis": {
+                "enum": [
+                  "x",
+                  "y"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "op",
+              "point",
+              "axis"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "maxItems": 256
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "outputId": {
+            "type": "string",
+            "pattern": "^[0-9A-F]{8}$"
+          },
+          "initialState": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "maxEvidenceGapMs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "conflictGroup": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "conflictResetState": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "states": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]{0,63}$"
+                },
+                "phase": {
+                  "enum": [
+                    "Unknown",
+                    "Candidate",
+                    "Active",
+                    "Cooldown"
+                  ]
+                },
+                "minResidenceMs": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "timeoutMs": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000
+                },
+                "onTimeout": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]{0,63}$"
+                },
+                "transitions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "to": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_]{0,63}$"
+                      },
+                      "when": {
+                        "$ref": "#/$defs/condition"
+                      },
+                      "holdMs": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000
+                      },
+                      "emit": {
+                        "type": "string",
+                        "pattern": "^[0-9A-F]{8}$"
+                      }
+                    },
+                    "required": [
+                      "to",
+                      "when",
+                      "holdMs"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 128
+                }
+              },
+              "required": [
+                "id",
+                "phase",
+                "transitions"
+              ],
+              "additionalProperties": false,
+              "dependentRequired": {
+                "timeoutMs": [
+                  "onTimeout"
+                ],
+                "onTimeout": [
+                  "timeoutMs"
+                ]
+              }
+            },
+            "maxItems": 32,
+            "minItems": 1
+          },
+          "requiredJoints": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "Nose",
+                "LeftShoulder",
+                "RightShoulder",
+                "LeftElbow",
+                "RightElbow",
+                "LeftWrist",
+                "RightWrist",
+                "LeftHip",
+                "RightHip",
+                "LeftKnee",
+                "RightKnee",
+                "LeftAnkle",
+                "RightAnkle"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 13,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "outputId",
+          "initialState",
+          "maxEvidenceGapMs",
+          "states",
+          "requiredJoints"
+        ],
+        "additionalProperties": false,
+        "dependentRequired": {
+          "conflictGroup": [
+            "priority",
+            "conflictResetState"
+          ],
+          "priority": [
+            "conflictGroup"
+          ],
+          "conflictResetState": [
+            "conflictGroup"
+          ]
+        }
+      },
+      "maxItems": 16
+    },
+    "axes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9A-F]{8}$"
+          },
+          "feature": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "staleAfterMs": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "id",
+          "feature",
+          "staleAfterMs"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 8
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,63}$"
+            },
+            "maxItems": 16,
+            "uniqueItems": true
+          },
+          "axes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9A-F]{8}$"
+            },
+            "maxItems": 8,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "actions",
+          "axes"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 32,
+      "minItems": 1
+    }
+  },
+  "required": [
+    "format",
+    "schemaVersion",
+    "runtimeAbi",
+    "featureAbi",
+    "requiredCapabilities",
+    "features",
+    "actions",
+    "axes",
+    "scenes"
+  ],
+  "additionalProperties": false,
+  "description": "首版规则语义见 rules-semantics-v1.md；结构通过后必须执行语义检查。尚未发布的 v1 草案细化，不兼容旧草案不构成生产 ABI 升级。"
+}

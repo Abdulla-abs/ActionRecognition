@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "action-recognition.presets"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "runtimeAbi": {
+      "const": 1
+    },
+    "algorithmVersion": {
+      "const": 1
+    },
+    "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "actions": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "enum": [
+              "Squat",
+              "Jump",
+              "JumpingJack",
+              "Wave"
+            ]
+          },
+          "outputId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "config": {
+      "$ref": "#/$defs/ActionRecognizerConfig"
+    },
+    "featureMinConfidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "allowMissingConfidence": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "format",
+    "actions"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "ActionRecognizerConfig": {
+      "type": "object",
+      "properties": {
+        "ruleRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7
+        },
+        "duplicateSuppressionNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "defaultMinEvidenceNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "defaultTimeoutNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "defaultCooldownNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "squat": {
+          "$ref": "#/$defs/SquatRule"
+        },
+        "jump": {
+          "$ref": "#/$defs/JumpRule"
+        },
+        "jumpingJack": {
+          "$ref": "#/$defs/JumpingJackRule"
+        },
+        "wave": {
+          "$ref": "#/$defs/WaveRule"
+        }
+      },
+      "additionalProperties": false
+    },
+    "SquatRule": {
+      "type": "object",
+      "properties": {
+        "minEvidenceNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeoutNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cooldownNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minCriticalHoldNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "standingKneeDeg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 180
+        },
+        "deepKneeDeg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 180
+        },
+        "deepKneeExitDeg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 180
+        },
+        "hipDropNorm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "hipDropExitNorm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        }
+      },
+      "additionalProperties": false
+    },
+    "JumpRule": {
+      "type": "object",
+      "properties": {
+        "minEvidenceNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeoutNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cooldownNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minCriticalHoldNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "takeoffRiseNorm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "takeoffRiseExitNorm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "landToleranceNorm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "minAnkleRiseNorm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "minTorsoScaleRatio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "maxTorsoScaleRatio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "maxEvidenceGapNs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "JumpingJackRule": {
+      "type": "object",
+      "properties": {
+        "minEvidenceNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeoutNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cooldownNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minCriticalHoldNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "openArmElevationNorm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "openArmElevationExitNorm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "openAnkleSpreadRatio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "openAnkleSpreadExitRatio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "closeArmElevationNorm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "closeAnkleSpreadRatio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        }
+      },
+      "additionalProperties": false
+    },
+    "WaveRule": {
+      "type": "object",
+      "properties": {
+        "minEvidenceNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeoutNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cooldownNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minCriticalHoldNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minElevationNorm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "minElevationExitNorm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "minAmplitudeNorm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "requiredDirectionChanges": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "sourceCommit": "0665b19",
+  "files": [
+    {
+      "source": "shared/src/commonMain/kotlin/com/wpsky/androidapp/feature/pose/domain/dynamic/ActionBundleDefinition.kt",
+      "sourceSha256": "dad1fea40ff432e64da68670053c5a39234ee90648ccedfd43eaa128928f7ca2",
+      "destination": "action-recognition/src/commonMain/kotlin/com/wpsky/action/internal/ActionBundleDefinition.kt"
+    },
+    {
+      "source": "shared/src/commonMain/kotlin/com/wpsky/androidapp/feature/pose/domain/dynamic/ActionBundleCompiler.kt",
+      "sourceSha256": "c2c85c9b6048bd9e68241bb46c87e29c4effbb321f05fd8325da12144a1e0304",
+      "destination": "action-recognition/src/commonMain/kotlin/com/wpsky/action/internal/ActionBundleCompiler.kt"
+    },
+    {
+      "source": "shared/src/commonMain/kotlin/com/wpsky/androidapp/feature/pose/domain/dynamic/FeatureGraph.kt",
+      "sourceSha256": "05f2d0e81a98c5bb10fde0c9c44bef48ff2e96f31c24efef09a3c2d0fbc464de",
+      "destination": "action-recognition/src/commonMain/kotlin/com/wpsky/action/internal/FeatureGraph.kt"
+    },
+    {
+      "source": "shared/src/commonMain/kotlin/com/wpsky/androidapp/feature/pose/domain/dynamic/DynamicActionRuntime.kt",
+      "sourceSha256": "969f72d59a72967578796306cc0d67d4d62620945b63131a35a9da183c907ec5",
+      "destination": "action-recognition/src/commonMain/kotlin/com/wpsky/action/internal/DynamicActionRuntime.kt"
+    },
+    {
+      "source": "shared/src/commonMain/kotlin/com/wpsky/androidapp/feature/pose/domain/dynamic/InputArbitrator.kt",
+      "sourceSha256": "de0c7a626c3c42ad9b1b6c9d6870d9be669bee409025992d88e4735d885f5b9e",
+      "destination": "action-recognition/src/commonMain/kotlin/com/wpsky/action/internal/InputArbitrator.kt"
+    },
+    {
+      "source": "shared/src/commonTest/kotlin/com/wpsky/androidapp/feature/pose/domain/dynamic/ActionBundleCompilerTest.kt",
+      "sourceSha256": "81df5cc996ea82e2e7e1e894381ed5c9e8b6e317cd0ed87663b4714f6b274e64",
+      "destination": "action-recognition/src/commonTest/kotlin/com/wpsky/action/internal/ActionBundleCompilerTest.kt"
+    },
+    {
+      "source": "shared/src/commonTest/kotlin/com/wpsky/androidapp/feature/pose/domain/dynamic/DynamicActionRuntimeTest.kt",
+      "sourceSha256": "bec39abf02511158ffc798f54180541bf7c6d6e89e27346966386d04d8d2336d",
+      "destination": "action-recognition/src/commonTest/kotlin/com/wpsky/action/internal/DynamicActionRuntimeTest.kt"
+    },
+    {
+      "source": "shared/src/commonTest/kotlin/com/wpsky/androidapp/feature/pose/domain/dynamic/DynamicRuleFixtures.kt",
+      "sourceSha256": "4f05e478afa1ab7edb4989457cfeed14e7a19fbc2060f42b56b900dd914490c0",
+      "destination": "action-recognition/src/commonTest/kotlin/com/wpsky/action/internal/DynamicRuleFixtures.kt"
+    }
+  ],
+  "classicSources": [
+    {
+      "source": "shared/src/commonMain/kotlin/com/wpsky/androidapp/feature/pose/domain/ActionRecognizer.kt",
+      "sourceSha256": "b87631c09b3b4f22998412e88e505f71a9e827f002de3d5f4d9bddf0d07d6bba"
+    },
+    {
+      "source": "shared/src/commonMain/kotlin/com/wpsky/androidapp/feature/pose/domain/FeatureExtractor.kt",
+      "sourceSha256": "59902bbdc246cfb7cd744f65a27445f6bf2e3320013c8983353fc29ebdef5b13"
+    },
+    {
+      "source": "shared/src/commonMain/kotlin/com/wpsky/androidapp/feature/pose/domain/PoseQuality.kt",
+      "sourceSha256": "da56f00b0589e90d2dd4a64f70e0e3d5ed320e2dff1a6032fcc3ea9e31be0fcf"
+    },
+    {
+      "source": "shared/src/commonMain/kotlin/com/wpsky/androidapp/feature/pose/domain/RecognitionTuningParams.kt",
+      "sourceSha256": "cc6ab062ca370db03613c53d964ba5ac442eb99fcb48f59f12b5623ba45d8ed1"
+    },
+    {
+      "source": "shared/src/commonMain/kotlin/com/wpsky/androidapp/feature/pose/domain/profile/ActionProfileCatalog.kt",
+      "sourceSha256": "70ae5329ad61012f573a901f91bbb9ffe296af81ffaaa6235e11b0085388465b",
+      "extractedMember": "applyRule",
+      "destination": "action-recognition/src/commonMain/kotlin/com/wpsky/action/presets/ParameterOverrides.kt"
+    }
+  ]
+}
