@@ -1,0 +1,4 @@
+interface:
+  display_name: "WPSky 动作文件"
+  short_description: "生成动作规则并校验游戏输入契约"
+  default_prompt: "使用 $wpsky-actions 为我的游戏生成动作文件并校验输入契约。"

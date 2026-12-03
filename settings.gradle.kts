@@ -6,4 +6,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "ActionRecognitionSdk"
-include(":action-recognition", ":sample")
+include(":action-recognition", ":sample", ":action-cli")

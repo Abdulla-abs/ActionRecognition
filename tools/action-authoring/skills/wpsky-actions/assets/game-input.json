@@ -1,0 +1,11 @@
+{
+  "format": "wpsky.game-input-contract",
+  "version": 1,
+  "sceneId": "default",
+  "inputs": [
+    {
+      "id": "00000001",
+      "type": "event"
+    }
+  ]
+}

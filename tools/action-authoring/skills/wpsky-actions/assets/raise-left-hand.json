@@ -1,0 +1,92 @@
+{
+  "format": "wpsky.dynamic-actions",
+  "schemaVersion": 1,
+  "runtimeAbi": 1,
+  "featureAbi": 1,
+  "requiredCapabilities": [
+    "pose-2d-v1",
+    "fsm-v1"
+  ],
+  "features": [
+    {
+      "id": "shoulder",
+      "op": "joint",
+      "joint": "LeftShoulder"
+    },
+    {
+      "id": "wrist",
+      "op": "joint",
+      "joint": "LeftWrist"
+    },
+    {
+      "id": "scale",
+      "op": "torso_scale"
+    },
+    {
+      "id": "height",
+      "op": "relative_axis",
+      "point": "wrist",
+      "origin": "shoulder",
+      "axis": "up",
+      "scale": "scale"
+    }
+  ],
+  "actions": [
+    {
+      "id": "raise_left_hand",
+      "outputId": "00000002",
+      "initialState": "idle",
+      "maxEvidenceGapMs": 200,
+      "requiredJoints": [
+        "LeftShoulder",
+        "RightShoulder",
+        "LeftHip",
+        "RightHip",
+        "LeftWrist"
+      ],
+      "states": [
+        {
+          "id": "idle",
+          "phase": "Unknown",
+          "transitions": [
+            {
+              "to": "raised",
+              "when": {
+                "feature": "height",
+                "op": "gte",
+                "value": 0.3
+              },
+              "holdMs": 120,
+              "emit": "00000002"
+            }
+          ]
+        },
+        {
+          "id": "raised",
+          "phase": "Active",
+          "transitions": [
+            {
+              "to": "idle",
+              "when": {
+                "feature": "height",
+                "op": "lte",
+                "value": 0.0
+              },
+              "holdMs": 120
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "axes": [],
+  "scenes": [
+    {
+      "id": "default",
+      "actions": [
+        "raise_left_hand"
+      ],
+      "axes": []
+    }
+  ]
+}
